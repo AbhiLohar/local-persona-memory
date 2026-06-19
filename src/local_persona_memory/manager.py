@@ -11,17 +11,18 @@ CHANGES IN v0.2.0:
   - Added memory_summary() — asks LLM to summarise all stored memories
 """
 
-from pathlib import Path
-from typing import Optional, Callable
-from datetime import datetime
 import json
+from collections.abc import Callable
+from datetime import datetime
+from pathlib import Path
+
 from rich.console import Console
 
 from .config import LLMConfig, MemoryConfig
+from .ingestion import DocumentIngester
+from .llm import OllamaInterface
 from .models import Memory, MemoryCategory, RecallResult
 from .store import MemoryStore
-from .llm import OllamaInterface
-from .ingestion import DocumentIngester
 
 console = Console()
 
@@ -66,10 +67,10 @@ class PersonaMemoryManager:
         self,
         user_id: str,
         model: str = "llama3",
-        llm_config: Optional[LLMConfig] = None,
-        memory_config: Optional[MemoryConfig] = None,
-        on_remember: Optional[Callable[[str, str], None]] = None,
-        on_recall: Optional[Callable[[str, list], None]] = None,
+        llm_config: LLMConfig | None = None,
+        memory_config: MemoryConfig | None = None,
+        on_remember: Callable[[str, str], None] | None = None,
+        on_recall: Callable[[str, list], None] | None = None,
     ) -> None:
         self.user_id = user_id
         self.llm_config = llm_config or LLMConfig(model=model)
@@ -129,8 +130,8 @@ class PersonaMemoryManager:
     def recall(
         self,
         query: str,
-        top_k: Optional[int] = None,
-        category: Optional[MemoryCategory] = None,
+        top_k: int | None = None,
+        category: MemoryCategory | None = None,
     ) -> list[RecallResult]:
         """
         Find memories relevant to a query using vector similarity search.
@@ -159,7 +160,7 @@ class PersonaMemoryManager:
     def chat(
         self,
         message: str,
-        system_prompt: Optional[str] = None,
+        system_prompt: str | None = None,
         remember_conversation: bool = True,
     ) -> str:
         """

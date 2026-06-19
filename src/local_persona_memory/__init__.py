@@ -19,17 +19,17 @@ Quick start:
     print(mem.chat("What language should I use for my project?"))
 """
 
-from .manager import PersonaMemoryManager
-from .config import MemoryConfig, LLMConfig
-from .models import Memory, MemoryCategory, RecallResult
-from .ingestion import DocumentIngester
+from .config import LLMConfig, MemoryConfig
 from .exceptions import (
-    OllamaNotRunningError,
-    ModelNotFoundError,
-    MemoryStoreError,
     DocumentIngestionError,
+    MemoryStoreError,
+    ModelNotFoundError,
+    OllamaNotRunningError,
     UserNotFoundError,
 )
+from .ingestion import DocumentIngester
+from .manager import PersonaMemoryManager
+from .models import Memory, MemoryCategory, RecallResult
 
 __version__ = "0.2.0"
 __author__ = "Your Name"

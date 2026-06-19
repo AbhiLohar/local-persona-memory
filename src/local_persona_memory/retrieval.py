@@ -15,8 +15,7 @@ WHY THIS FILE EXISTS:
   so we extract them here instead of repeating in manager.py.
 """
 
-from .models import Memory, MemoryCategory, RecallResult
-from .store import MemoryStore
+from .models import MemoryCategory, RecallResult
 
 
 def format_memories_as_context(results: list[RecallResult]) -> str:

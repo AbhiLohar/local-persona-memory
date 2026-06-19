@@ -19,13 +19,13 @@ WHAT CHROMADB DOES:
   This is what makes memory retrieval smart instead of dumb.
 """
 
-from typing import Optional
+
 import chromadb
 from chromadb.config import Settings
 
 from .config import MemoryConfig
-from .models import Memory, RecallResult, MemoryCategory
 from .exceptions import MemoryStoreError
+from .models import Memory, MemoryCategory, RecallResult
 
 
 class MemoryStore:
@@ -93,7 +93,7 @@ class MemoryStore:
         self,
         query_embedding: list[float],
         top_k: int = 5,
-        category: Optional[MemoryCategory] = None,
+        category: MemoryCategory | None = None,
         min_similarity: float = 0.3,
     ) -> list[RecallResult]:
         """

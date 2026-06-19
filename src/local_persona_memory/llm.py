@@ -20,11 +20,11 @@ SUPPORTED MODELS (anything in `ollama list`):
 """
 
 import httpx
+from langchain_ollama import OllamaEmbeddings, OllamaLLM
 from tenacity import retry, stop_after_attempt, wait_exponential
-from langchain_ollama import OllamaLLM, OllamaEmbeddings
 
 from .config import LLMConfig, MemoryConfig
-from .exceptions import OllamaNotRunningError, ModelNotFoundError
+from .exceptions import ModelNotFoundError, OllamaNotRunningError
 
 
 def check_ollama_running(base_url: str = "http://localhost:11434") -> bool:

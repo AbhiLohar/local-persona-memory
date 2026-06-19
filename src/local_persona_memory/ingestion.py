@@ -12,14 +12,15 @@ CHANGES IN v0.2.0:
   - Added callback hook support (on_ingest_complete)
 """
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Optional
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+
 from langchain_core.documents import Document
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from .config import MemoryConfig
-from .models import Memory, MemoryCategory
 from .exceptions import DocumentIngestionError
+from .models import Memory, MemoryCategory
 
 # ── Supported extensions ──────────────────────────────────────────────────────
 # We handle PDF ourselves via pypdf (no langchain-community needed).
@@ -90,7 +91,7 @@ class DocumentIngester:
     def __init__(
         self,
         config: MemoryConfig,
-        on_ingest_complete: Optional[Callable[[str, int], None]] = None,
+        on_ingest_complete: Callable[[str, int], None] | None = None,
     ) -> None:
         self.config = config
         self.on_ingest_complete = on_ingest_complete

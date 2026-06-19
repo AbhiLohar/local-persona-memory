@@ -13,14 +13,14 @@ WHY THIS FILE EXISTS:
   Think of these as "blueprints" for memory objects.
 """
 
-from datetime import datetime
-from enum import Enum
-from typing import Optional
-from pydantic import BaseModel, Field
 import uuid
+from datetime import datetime
+from enum import StrEnum
+
+from pydantic import BaseModel, Field
 
 
-class MemoryCategory(str, Enum):
+class MemoryCategory(StrEnum):
     """
     Categories help organise and filter memories.
 
@@ -52,7 +52,7 @@ class Memory(BaseModel):
     text: str                                       # the actual memory content
     category: MemoryCategory = MemoryCategory.GENERAL
     source: str = "user"                            # "user", "pdf", "conversation"
-    source_file: Optional[str] = None              # filename if from PDF
+    source_file: str | None = None              # filename if from PDF
     timestamp: datetime = Field(default_factory=datetime.now)
     importance: float = Field(default=1.0, ge=0.0, le=1.0)  # 0=low, 1=high
     tags: list[str] = Field(default_factory=list)

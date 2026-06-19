@@ -13,8 +13,8 @@ WHY THIS FILE EXISTS:
     - Generic enough to not belong to one specific class
 """
 
-import re
 import hashlib
+import re
 from datetime import datetime
 from typing import Any
 
