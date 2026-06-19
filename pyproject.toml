@@ -42,9 +42,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yourname/local-persona-memory"
-Repository = "https://github.com/yourname/local-persona-memory"
-Issues = "https://github.com/yourname/local-persona-memory/issues"
+Homepage = "https://github.com/AbhiLohar/local-persona-memory"
+Repository = "https://github.com/AbhiLohar/local-persona-memory"
+Issues = "https://github.com/AbhiLohar/local-persona-memory/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/local_persona_memory"]
